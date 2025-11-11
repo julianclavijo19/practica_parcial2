@@ -321,3 +321,5 @@ Proyecto desarrollado con fines educativos - Segundo Parcial
 ---
 
 **GamerHub Pro** © 2025 - Dashboard Administrativo para Tienda Gaming
+#   P r a c t i c a _ p a r c i a l 1 _ D e s a r r o l l o W e b _ p r a c t i c a  
+ 
