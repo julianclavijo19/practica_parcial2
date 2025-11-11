@@ -736,3 +736,4 @@ npm run preview
 **Proyecto desarrollado para el Parcial II de Desarrollo Web**
 **GamerHub Pro © 2025**
 
+
