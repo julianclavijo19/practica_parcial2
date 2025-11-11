@@ -1,10 +1,58 @@
 /**
- * Servicio para gestionar clientes
- * Por ahora usa datos mock, pero puede conectarse a una API real
+ * SERVICIO DE CLIENTES (ClientService)
+ * 
+ * Este servicio maneja todas las operaciones relacionadas con clientes.
+ * Por ahora usa datos mock (simulados) almacenados en memoria, pero está
+ * preparado para conectarse a una API real o base de datos.
+ * 
+ * PATRÓN: Singleton - Se exporta una única instancia del servicio
+ * 
+ * FUNCIONALIDADES:
+ * - Obtener todos los clientes
+ * - Obtener cliente por ID
+ * - Buscar clientes
+ * - Obtener clientes activos
+ * - Obtener clientes VIP
+ * - Obtener estadísticas de clientes
+ * - Crear nuevos clientes
+ * - Actualizar clientes existentes
+ * - Eliminar clientes
+ * 
+ * NOTA: Los datos son mock (simulados) y se pierden al recargar la página.
+ * En producción, estos datos deberían almacenarse en una base de datos.
+ */
+
+/**
+ * CLASE ClientService
+ * 
+ * Clase que maneja toda la lógica relacionada con clientes.
+ * Implementa métodos para operaciones CRUD sobre datos mock.
  */
 class ClientService {
+  /**
+   * CONSTRUCTOR
+   * 
+   * Inicializa el servicio con datos mock de clientes.
+   * Estos datos se almacenan en memoria y se pierden al recargar la página.
+   * 
+   * ESTRUCTURA DE CLIENTE:
+   * - id: Identificador único
+   * - name: Nombre completo del cliente
+   * - username: Nombre de usuario
+   * - email: Correo electrónico
+   * - phone: Teléfono
+   * - address: Dirección (ciudad, calle, código postal)
+   * - registrationDate: Fecha de registro
+   * - status: Estado del cliente (active, inactive)
+   * - isVip: Si el cliente es VIP
+   */
   constructor() {
-    // Datos mock de clientes
+    /**
+     * DATOS MOCK DE CLIENTES
+     * 
+     * Array de clientes simulados para desarrollo y demostración.
+     * En producción, estos datos deberían obtenerse de una API o base de datos.
+     */
     this.clients = [
       {
         id: 1,
@@ -65,17 +113,23 @@ class ClientService {
   }
 
   /**
-   * Obtener todos los clientes
-   * @returns {Promise} Lista de clientes
+   * MÉTODO: getAllClients
+   * 
+   * Obtiene todos los clientes almacenados.
+   * 
+   * @returns {Promise<Array>} Promise que se resuelve con un array de clientes
    */
   async getAllClients() {
     return Promise.resolve(this.clients);
   }
 
   /**
-   * Obtener un cliente por ID
-   * @param {number} id - ID del cliente
-   * @returns {Promise} Datos del cliente
+   * MÉTODO: getClientById
+   * 
+   * Obtiene un cliente específico por su ID.
+   * 
+   * @param {number} id - ID único del cliente
+   * @returns {Promise<Object|null>} Promise que se resuelve con el cliente o null si no existe
    */
   async getClientById(id) {
     const client = this.clients.find(c => c.id === id);
@@ -83,9 +137,13 @@ class ClientService {
   }
 
   /**
-   * Buscar clientes
+   * MÉTODO: searchClients
+   * 
+   * Busca clientes que coincidan con un término de búsqueda.
+   * Busca en: nombre, email, teléfono, ciudad, username.
+   * 
    * @param {string} query - Término de búsqueda
-   * @returns {Promise} Lista de clientes encontrados
+   * @returns {Promise<Array>} Promise que se resuelve con un array de clientes que coinciden
    */
   async searchClients(query) {
     const lowerQuery = query.toLowerCase();
@@ -100,8 +158,11 @@ class ClientService {
   }
 
   /**
-   * Obtener clientes activos
-   * @returns {Promise} Lista de clientes activos
+   * MÉTODO: getActiveClients
+   * 
+   * Obtiene solo los clientes con estado 'active'.
+   * 
+   * @returns {Promise<Array>} Promise que se resuelve con un array de clientes activos
    */
   async getActiveClients() {
     const active = this.clients.filter(c => c.status === 'active');
@@ -109,8 +170,11 @@ class ClientService {
   }
 
   /**
-   * Obtener clientes VIP
-   * @returns {Promise} Lista de clientes VIP
+   * MÉTODO: getVipClients
+   * 
+   * Obtiene solo los clientes VIP (isVip === true).
+   * 
+   * @returns {Promise<Array>} Promise que se resuelve con un array de clientes VIP
    */
   async getVipClients() {
     const vip = this.clients.filter(c => c.isVip === true);
@@ -118,8 +182,15 @@ class ClientService {
   }
 
   /**
-   * Obtener estadísticas de clientes
-   * @returns {Promise} Estadísticas de clientes
+   * MÉTODO: getClientStats
+   * 
+   * Obtiene estadísticas de clientes:
+   * - Total de clientes
+   * - Clientes activos
+   * - Clientes VIP
+   * - Clientes nuevos este mes
+   * 
+   * @returns {Promise<Object>} Promise que se resuelve con un objeto de estadísticas
    */
   async getClientStats() {
     const stats = {
@@ -136,9 +207,13 @@ class ClientService {
   }
 
   /**
-   * Crear un nuevo cliente
-   * @param {Object} client - Datos del cliente
-   * @returns {Promise} Cliente creado
+   * MÉTODO: createClient
+   * 
+   * Crea un nuevo cliente.
+   * Asigna automáticamente un ID único y fecha de registro.
+   * 
+   * @param {Object} client - Datos del cliente a crear
+   * @returns {Promise<Object>} Promise que se resuelve con el cliente creado
    */
   async createClient(client) {
     const newClient = {
@@ -153,10 +228,14 @@ class ClientService {
   }
 
   /**
-   * Actualizar un cliente existente
-   * @param {number} id - ID del cliente
+   * MÉTODO: updateClient
+   * 
+   * Actualiza un cliente existente.
+   * 
+   * @param {number} id - ID del cliente a actualizar
    * @param {Object} clientData - Datos actualizados del cliente
-   * @returns {Promise} Cliente actualizado
+   * @returns {Promise<Object>} Promise que se resuelve con el cliente actualizado
+   * @throws {Error} Si el cliente no existe
    */
   async updateClient(id, clientData) {
     const index = this.clients.findIndex(c => c.id === id);
@@ -168,9 +247,13 @@ class ClientService {
   }
 
   /**
-   * Eliminar un cliente
-   * @param {number} id - ID del cliente
-   * @returns {Promise} Cliente eliminado
+   * MÉTODO: deleteClient
+   * 
+   * Elimina un cliente.
+   * 
+   * @param {number} id - ID del cliente a eliminar
+   * @returns {Promise<Object>} Promise que se resuelve con el cliente eliminado
+   * @throws {Error} Si el cliente no existe
    */
   async deleteClient(id) {
     const index = this.clients.findIndex(c => c.id === id);
@@ -182,6 +265,10 @@ class ClientService {
   }
 }
 
-// Exportar una instancia única del servicio (Singleton)
+/**
+ * EXPORTAR INSTANCIA ÚNICA (SINGLETON)
+ * 
+ * Se exporta una única instancia del servicio para ser usada en toda la aplicación.
+ */
 export default new ClientService();
 

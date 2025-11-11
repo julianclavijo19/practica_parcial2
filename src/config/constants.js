@@ -1,16 +1,41 @@
 /**
- * Constantes de la aplicación
+ * ARCHIVO DE CONSTANTES (constants.js)
+ * 
+ * Este archivo contiene todas las constantes utilizadas en la aplicación.
+ * Centraliza valores que se usan en múltiples lugares para facilitar su mantenimiento.
+ * 
+ * CONSTANTES DISPONIBLES:
+ * - GAMING_CATEGORIES: Lista de categorías gaming permitidas
+ * - CATEGORY_NAMES: Mapeo de nombres de categorías
+ * - CATEGORY_INFO: Información detallada de categorías (nombre, descripción, icono, clase)
+ * - USER_ROLES: Roles de usuario disponibles
+ * - ROUTES: Rutas de la aplicación
+ * - PAGINATION: Configuración de paginación
+ * - CURRENCY: Configuración de moneda
  */
 
-// Categorías gaming/tech permitidas
+/**
+ * CATEGORÍAS GAMING/TECH PERMITIDAS
+ * 
+ * Lista de categorías que se muestran en la aplicación.
+ * Solo se muestran productos de estas categorías.
+ * 
+ * @type {Array<string>}
+ */
 export const GAMING_CATEGORIES = [
-  'laptops',
-  'smartphones',
-  'tablets',
-  'mobile-accessories'
+  'laptops',           // Portátiles
+  'smartphones',       // Teléfonos inteligentes
+  'tablets',           // Tablets
+  'mobile-accessories' // Accesorios móviles
 ];
 
-// Mapeo de nombres de categorías
+/**
+ * MAPEO DE NOMBRES DE CATEGORÍAS
+ * 
+ * Mapea el slug de la categoría (como viene de la API) con su nombre legible en español.
+ * 
+ * @type {Object<string, string>}
+ */
 export const CATEGORY_NAMES = {
   'laptops': 'Laptops',
   'smartphones': 'Smartphones',
@@ -18,7 +43,17 @@ export const CATEGORY_NAMES = {
   'mobile-accessories': 'Accesorios'
 };
 
-// Información de categorías para UI
+/**
+ * INFORMACIÓN DE CATEGORÍAS PARA UI
+ * 
+ * Objeto que contiene información detallada de cada categoría:
+ * - name: Nombre legible de la categoría
+ * - description: Descripción de la categoría
+ * - icon: Clase de icono de Bootstrap Icons
+ * - class: Clase CSS personalizada para la categoría
+ * 
+ * @type {Object<string, Object>}
+ */
 export const CATEGORY_INFO = {
   'laptops': {
     name: 'Laptops',
@@ -46,33 +81,68 @@ export const CATEGORY_INFO = {
   }
 };
 
-// Roles de usuario
+/**
+ * ROLES DE USUARIO
+ * 
+ * Define los roles disponibles en la aplicación.
+ * Se usan para controlar el acceso a diferentes funcionalidades.
+ * 
+ * ROLES:
+ * - ADMIN: Administrador (acceso completo)
+ * - VENDEDOR: Vendedor (acceso limitado)
+ * - USUARIO: Usuario (acceso básico)
+ * 
+ * @type {Object<string, string>}
+ */
 export const USER_ROLES = {
-  ADMIN: 'admin',
-  VENDEDOR: 'vendedor',
-  USUARIO: 'usuario'
+  ADMIN: 'admin',      // Administrador
+  VENDEDOR: 'vendedor', // Vendedor
+  USUARIO: 'usuario'    // Usuario
 };
 
-// Rutas de la aplicación
+/**
+ * RUTAS DE LA APLICACIÓN
+ * 
+ * Define las rutas principales de la aplicación.
+ * Se usan para navegación programática y referencias.
+ * 
+ * @type {Object<string, string>}
+ */
 export const ROUTES = {
-  LOGIN: '/login',
-  DASHBOARD: '/dashboard',
-  HOME: '/dashboard/home',
-  PRODUCTS: '/dashboard/productos',
-  CATEGORIES: '/dashboard/categorias',
-  CLIENTS: '/dashboard/clientes',
-  STATISTICS: '/dashboard/estadisticas'
+  LOGIN: '/login',                        // Página de login
+  DASHBOARD: '/dashboard',                // Dashboard principal
+  HOME: '/dashboard/home',                // Página de inicio (dentro del dashboard)
+  PRODUCTS: '/dashboard/productos',       // Página de productos
+  CATEGORIES: '/dashboard/categorias',    // Página de categorías
+  CLIENTS: '/dashboard/clientes',         // Página de clientes
+  STATISTICS: '/dashboard/estadisticas'   // Página de estadísticas
 };
 
-// Configuración de paginación
+/**
+ * CONFIGURACIÓN DE PAGINACIÓN
+ * 
+ * Define los valores por defecto para la paginación de resultados.
+ * 
+ * @type {Object}
+ * @property {number} DEFAULT_LIMIT - Límite por defecto de resultados (10)
+ * @property {number} MAX_LIMIT - Límite máximo de resultados (100)
+ */
 export const PAGINATION = {
-  DEFAULT_LIMIT: 10,
-  MAX_LIMIT: 100
+  DEFAULT_LIMIT: 10,   // Límite por defecto
+  MAX_LIMIT: 100       // Límite máximo
 };
 
-// Configuración de moneda
+/**
+ * CONFIGURACIÓN DE MONEDA
+ * 
+ * Define la configuración de moneda para formateo de precios.
+ * 
+ * @type {Object}
+ * @property {string} CODE - Código de moneda (USD)
+ * @property {string} LOCALE - Locale para formateo (es-ES)
+ */
 export const CURRENCY = {
-  CODE: 'USD',
-  LOCALE: 'es-ES'
+  CODE: 'USD',      // Código de moneda (Dólares estadounidenses)
+  LOCALE: 'es-ES'   // Locale para formateo (Español de España)
 };
 

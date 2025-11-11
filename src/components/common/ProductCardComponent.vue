@@ -1,36 +1,81 @@
+/**
+ * COMPONENTE: ProductCardComponent
+ * 
+ * Componente reutilizable que muestra una tarjeta de producto.
+ * 
+ * FUNCIONALIDADES:
+ * - Mostrar imagen del producto
+ * - Mostrar título, precio, categoría
+ * - Mostrar rating y stock
+ * - Botones de acción (ver, editar, eliminar)
+ * - Manejo de errores de imagen
+ * - Truncamiento de título largo
+ * - Clases dinámicas según stock
+ * 
+ * PROPS:
+ * - product (Object, required): Objeto con los datos del producto
+ * 
+ * EVENTOS:
+ * - @view: Se emite cuando se hace clic en "Ver"
+ * - @edit: Se emite cuando se hace clic en "Editar"
+ * - @delete: Se emite cuando se hace clic en "Eliminar"
+ * 
+ * COMPUTED:
+ * - truncatedTitle: Título truncado si es muy largo (máx. 50 caracteres)
+ * - stockClass: Clase CSS según el stock (in-stock o low-stock)
+ */
+
 <template>
+  <!-- Contenedor principal de la tarjeta de producto -->
   <div class="product-card-minimal">
+    <!-- Imagen del producto -->
     <div class="product-image">
+      <!-- 
+        Imagen del producto con manejo de errores
+        Usa product.thumbnail o product.image como fuente
+        Si hay error al cargar, se ejecuta handleImageError
+      -->
       <img 
         :src="product.thumbnail || product.image" 
         :alt="product.title" 
         @error="handleImageError"
       >
+      <!-- Badge de categoría del producto -->
       <span class="product-category">{{ product.category }}</span>
     </div>
 
+    <!-- Información del producto -->
     <div class="product-info">
+      <!-- Título del producto (truncado si es muy largo) -->
       <h3 class="product-title">{{ truncatedTitle }}</h3>
+      <!-- Precio del producto -->
       <p class="product-price">${{ product.price }}</p>
       
+      <!-- Metadatos del producto (rating y stock) -->
       <div class="product-meta">
+        <!-- Rating del producto (solo si existe) -->
         <div class="rating" v-if="product.rating">
           <i class="bi bi-star-fill"></i>
           <span>{{ product.rating }}</span>
         </div>
+        <!-- Stock del producto con clase dinámica -->
         <span class="stock" :class="stockClass">
           {{ product.stock ? `Stock: ${product.stock}` : 'Disponible' }}
         </span>
       </div>
     </div>
 
+    <!-- Acciones del producto (botones) -->
     <div class="product-actions">
+      <!-- Botón: Ver producto -->
       <button class="action-btn" @click="$emit('view', product)" title="Ver">
         <i class="bi bi-eye"></i>
       </button>
+      <!-- Botón: Editar producto -->
       <button class="action-btn" @click="$emit('edit', product)" title="Editar">
         <i class="bi bi-pencil"></i>
       </button>
+      <!-- Botón: Eliminar producto (con clase danger) -->
       <button class="action-btn danger" @click="$emit('delete', product)" title="Eliminar">
         <i class="bi bi-trash"></i>
       </button>
@@ -39,31 +84,96 @@
 </template>
 
 <script>
+/**
+ * COMPONENTE: ProductCardComponent
+ * 
+ * Componente Vue que muestra una tarjeta de producto.
+ */
 export default {
   name: 'ProductCardComponent',
+  
+  /**
+   * PROPS: Propiedades del componente
+   * 
+   * @property {Object} product - Objeto con los datos del producto (requerido)
+   * @property {string} product.title - Título del producto
+   * @property {number} product.price - Precio del producto
+   * @property {string} product.category - Categoría del producto
+   * @property {number} [product.rating] - Rating del producto (opcional)
+   * @property {number} [product.stock] - Stock del producto (opcional)
+   * @property {string} [product.thumbnail] - URL de la imagen thumbnail (opcional)
+   * @property {string} [product.image] - URL de la imagen (opcional)
+   */
   props: {
     product: {
       type: Object,
       required: true
     }
   },
+  
+  /**
+   * EMITS: Eventos que el componente puede emitir
+   * 
+   * @event view - Se emite cuando se hace clic en "Ver" (pasa el producto)
+   * @event edit - Se emite cuando se hace clic en "Editar" (pasa el producto)
+   * @event delete - Se emite cuando se hace clic en "Eliminar" (pasa el producto)
+   */
   emits: ['view', 'edit', 'delete'],
+  
+  /**
+   * COMPUTED: Propiedades computadas
+   * 
+   * Estas propiedades se recalculan automáticamente cuando cambian las dependencias.
+   */
   computed: {
+    /**
+     * COMPUTED: truncatedTitle
+     * 
+     * Trunca el título del producto si es muy largo (máximo 50 caracteres).
+     * Si el título es más largo, se corta y se agrega "..."
+     * 
+     * @returns {string} Título truncado o título completo si es corto
+     */
     truncatedTitle() {
-      const maxLength = 50;
+      const maxLength = 50;  // Longitud máxima del título
       if (!this.product.title) return '';
       
+      // Si el título es más largo que maxLength, truncar y agregar "..."
       return this.product.title.length > maxLength
         ? this.product.title.substring(0, maxLength) + '...'
         : this.product.title;
     },
+    
+    /**
+     * COMPUTED: stockClass
+     * 
+     * Retorna la clase CSS según el stock del producto:
+     * - 'in-stock': Si el stock es mayor a 10
+     * - 'low-stock': Si el stock es 10 o menos
+     * - '': Si no hay stock definido
+     * 
+     * @returns {string} Clase CSS para el stock
+     */
     stockClass() {
       if (!this.product.stock) return '';
       return this.product.stock > 10 ? 'in-stock' : 'low-stock';
     }
   },
+  
+  /**
+   * METHODS: Métodos del componente
+   */
   methods: {
+    /**
+     * MÉTODO: handleImageError
+     * 
+     * Maneja el error cuando falla la carga de la imagen del producto.
+     * Reemplaza la imagen con un placeholder.
+     * 
+     * @param {Event} event - Evento de error de la imagen
+     */
     handleImageError(event) {
+      // Reemplazar la imagen con un placeholder
       event.target.src = 'https://via.placeholder.com/300x300/000000/00ff88?text=Sin+Imagen';
     }
   }

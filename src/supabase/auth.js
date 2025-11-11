@@ -1,18 +1,56 @@
 /**
- * Servicio de autenticación con Supabase
+ * SERVICIO DE AUTENTICACIÓN CON SUPABASE (auth.js)
  * 
- * Maneja todas las operaciones de autenticación usando Supabase Auth
+ * Este servicio maneja todas las operaciones de autenticación usando Supabase Auth.
+ * Proporciona métodos para login, logout, registro, y gestión de sesiones.
+ * 
+ * PATRÓN: Singleton - Se exporta una única instancia del servicio
+ * 
+ * FUNCIONALIDADES:
+ * - Iniciar sesión con email y contraseña
+ * - Iniciar sesión con username (busca el email asociado)
+ * - Cerrar sesión
+ * - Obtener usuario actual
+ * - Verificar si hay sesión activa
+ * - Registrar nuevos usuarios
+ * - Restablecer contraseña
+ * - Actualizar contraseña
+ * - Refrescar datos de usuario
+ * 
+ * DEPENDENCIAS:
+ * - ./client.js: Cliente de Supabase
+ * - ./config.js: Configuración de Supabase
  */
 
 import { supabase } from './client.js';
 import { isSupabaseConfigured } from './config.js';
 
+/**
+ * CLASE SupabaseAuthService
+ * 
+ * Clase que maneja toda la lógica de autenticación con Supabase.
+ * Implementa métodos para login, logout, registro, y gestión de sesiones.
+ */
 class SupabaseAuthService {
   /**
-   * Iniciar sesión con email y contraseña
+   * MÉTODO: login
+   * 
+   * Inicia sesión con email y contraseña usando Supabase Auth.
+   * Obtiene los datos del usuario desde la tabla 'users' después de autenticarse.
+   * 
+   * FLUJO:
+   * 1. Verifica que Supabase esté configurado
+   * 2. Valida email y contraseña
+   * 3. Autentica con Supabase Auth (signInWithPassword)
+   * 4. Obtiene los datos del usuario desde la tabla 'users' (por ID o email)
+   * 5. Construye el objeto de usuario
+   * 6. Guarda la sesión en localStorage
+   * 7. Retorna el usuario autenticado
+   * 
    * @param {string} email - Email del usuario
-   * @param {string} password - Contraseña
-   * @returns {Promise<Object|null>} Usuario autenticado o null
+   * @param {string} password - Contraseña del usuario
+   * @returns {Promise<Object|null>} Promise que se resuelve con el usuario autenticado o null
+   * @throws {Error} Si hay error en la autenticación o Supabase no está configurado
    */
   async login(email, password) {
     try {
@@ -178,10 +216,20 @@ class SupabaseAuthService {
   }
 
   /**
-   * Iniciar sesión con username (busca el email asociado)
+   * MÉTODO: loginWithUsername
+   * 
+   * Inicia sesión con username (busca el email asociado en la tabla 'users').
+   * 
+   * FLUJO:
+   * 1. Valida que el username no esté vacío
+   * 2. Busca el usuario por username en la tabla 'users'
+   * 3. Obtiene el email asociado al username
+   * 4. Llama a login() con el email y la contraseña
+   * 
    * @param {string} username - Nombre de usuario
-   * @param {string} password - Contraseña
-   * @returns {Promise<Object|null>} Usuario autenticado o null
+   * @param {string} password - Contraseña del usuario
+   * @returns {Promise<Object|null>} Promise que se resuelve con el usuario autenticado o null
+   * @throws {Error} Si el username no existe o hay error en la autenticación
    */
   async loginWithUsername(username, password) {
     try {
@@ -217,8 +265,16 @@ class SupabaseAuthService {
   }
 
   /**
-   * Cerrar sesión
-   * @returns {Promise<void>}
+   * MÉTODO: logout
+   * 
+   * Cierra la sesión del usuario actual.
+   * 
+   * FLUJO:
+   * 1. Cierra la sesión en Supabase Auth
+   * 2. Limpia el localStorage (currentUser y supabaseSession)
+   * 
+   * @returns {Promise<void>} Promise que se resuelve cuando la sesión se cierra
+   * @throws {Error} Si hay error al cerrar la sesión
    */
   async logout() {
     try {
@@ -235,8 +291,17 @@ class SupabaseAuthService {
   }
 
   /**
-   * Obtener el usuario actual
-   * @returns {Promise<Object|null>} Usuario actual o null
+   * MÉTODO: getCurrentUser
+   * 
+   * Obtiene el usuario actual autenticado.
+   * 
+   * FLUJO:
+   * 1. Obtiene la sesión de Supabase Auth
+   * 2. Si hay sesión, obtiene los datos del usuario desde la tabla 'users'
+   * 3. Si no hay sesión, intenta obtener del localStorage como fallback
+   * 4. Retorna el usuario o null si no hay sesión
+   * 
+   * @returns {Promise<Object|null>} Promise que se resuelve con el usuario actual o null
    */
   async getCurrentUser() {
     try {

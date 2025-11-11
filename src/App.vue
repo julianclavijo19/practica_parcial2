@@ -1,6 +1,36 @@
+/**
+ * COMPONENTE RAÍZ DE LA APLICACIÓN (App.vue)
+ * 
+ * Este es el componente raíz de la aplicación Vue.js.
+ * Contiene el router-view que renderiza las diferentes vistas según la ruta actual.
+ * 
+ * FUNCIONALIDADES:
+ * - Renderizar el router-view (vistas según la ruta)
+ * - Mostrar pantalla de carga mientras se inicializa
+ * - Capturar errores de componentes hijos
+ * - Estilos globales de la aplicación
+ * - Variables CSS personalizadas
+ * - Animaciones y transiciones
+ * 
+ * ESTRUCTURA:
+ * - Template: Contiene router-view y pantalla de carga
+ * - Script: Lógica del componente (estado de carga, manejo de errores)
+ * - Style: Estilos globales, variables CSS, animaciones
+ */
+
 <template>
+  <!-- Contenedor principal de la aplicación -->
   <div id="app">
+    <!-- 
+      ROUTER-VIEW: Renderiza la vista correspondiente a la ruta actual
+      Solo se renderiza cuando appReady es true (aplicación lista)
+    -->
     <router-view v-if="appReady"></router-view>
+    
+    <!-- 
+      PANTALLA DE CARGA: Se muestra mientras la aplicación se inicializa
+      Se oculta cuando appReady es true
+    -->
     <div v-else class="loading-screen">
       <div class="spinner-large"></div>
       <p>Cargando aplicación...</p>
@@ -9,36 +39,122 @@
 </template>
 
 <script>
+/**
+ * COMPONENTE: App
+ * 
+ * Componente raíz de la aplicación Vue.js.
+ * Maneja el estado de carga inicial y captura errores de componentes hijos.
+ */
 export default {
   name: 'App',
+  
+  /**
+   * DATA: Estado del componente
+   * 
+   * @returns {Object} Objeto con el estado del componente
+   */
   data() {
     return {
+      /**
+       * appReady: Indica si la aplicación está lista para renderizar
+       * Se establece en true después de un breve delay para asegurar
+       * que todas las dependencias estén cargadas.
+       */
       appReady: false
     };
   },
+  
+  /**
+   * HOOK: mounted
+   * 
+   * Se ejecuta después de que el componente se monta en el DOM.
+   * Aquí se inicializa el estado y se muestran mensajes en la consola.
+   */
   mounted() {
+    // Mostrar mensaje de bienvenida en la consola con estilos personalizados
     console.log('%c🎮 GamerHub Pro Dashboard', 'color: #00ff88; font-size: 20px; font-weight: bold;');
     console.log('%c⚡ Dashboard Minimalista para PC Gaming', 'color: #666; font-size: 14px;');
     
-    // Marcar la app como lista después de un breve delay para asegurar que todo esté cargado
+    /**
+     * MARCAR APP COMO LISTA
+     * 
+     * Se establece appReady en true después de un breve delay (100ms)
+     * para asegurar que todas las dependencias (Bootstrap, router, etc.)
+     * estén completamente cargadas antes de renderizar las vistas.
+     */
     setTimeout(() => {
       this.appReady = true;
     }, 100);
   },
+  
+  /**
+   * HOOK: errorCaptured
+   * 
+   * Se ejecuta cuando un componente hijo lanza un error.
+   * Permite capturar y manejar errores de forma centralizada.
+   * 
+   * @param {Error} err - Error capturado
+   * @param {Object} instance - Instancia del componente que lanzó el error
+   * @param {string} info - Información sobre el error
+   * @returns {boolean} false para no prevenir el error (permitir que se propague)
+   */
   errorCaptured(err, instance, info) {
+    // Registrar el error en la consola
     console.error('Error capturado en App:', err, info);
-    // No prevenir el error, solo loguearlo
+    // No prevenir el error, solo loguearlo (retornar false)
     return false;
   }
 }
 </script>
 
 <style>
+/**
+ * ESTILOS GLOBALES DE LA APLICACIÓN
+ * 
+ * Estos estilos se aplican a toda la aplicación.
+ * Incluyen variables CSS, reset, tipografía, animaciones, etc.
+ */
+
 /* Importar Bootstrap y Bootstrap Icons */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
-/* Variables globales - Tema Claro Minimalista */
+/**
+ * VARIABLES CSS GLOBALES - TEMA CLARO MINIMALISTA
+ * 
+ * Estas variables definen la paleta de colores y estilos de la aplicación.
+ * Se pueden usar en cualquier componente con var(--variable-name).
+ * 
+ * COLORES DE FONDO:
+ * - --color-bg-primary: Fondo principal (blanco)
+ * - --color-bg-secondary: Fondo secundario (gris claro)
+ * - --color-bg-tertiary: Fondo terciario (gris más claro)
+ * 
+ * COLORES DE BORDE:
+ * - --color-border: Color de borde por defecto
+ * - --color-border-hover: Color de borde al hacer hover
+ * 
+ * COLORES DE TEXTO:
+ * - --color-text-primary: Texto principal (negro)
+ * - --color-text-secondary: Texto secundario (gris oscuro)
+ * - --color-text-tertiary: Texto terciario (gris)
+ * - --color-text-muted: Texto deshabilitado (gris claro)
+ * 
+ * COLORES SEMÁNTICOS:
+ * - --color-primary: Color primario (índigo)
+ * - --color-primary-hover: Color primario al hacer hover
+ * - --color-primary-light: Color primario claro (fondo)
+ * - --color-warning: Color de advertencia (amarillo)
+ * - --color-danger: Color de peligro/error (rojo)
+ * - --color-info: Color de información (azul)
+ * - --color-success: Color de éxito (verde)
+ * 
+ * SOMBRAS:
+ * - --shadow-sm: Sombra pequeña
+ * - --shadow-md: Sombra mediana
+ * - --shadow-lg: Sombra grande
+ * - --shadow-xl: Sombra extra grande
+ */
 :root {
   --color-bg-primary: #ffffff;
   --color-bg-secondary: #f8f9fa;
@@ -62,18 +178,39 @@ export default {
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
-/* Reset global */
+/**
+ * RESET GLOBAL
+ * 
+ * Elimina márgenes y padding por defecto de todos los elementos
+ * y establece box-sizing en border-box para un mejor control del tamaño.
+ */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/**
+ * ESTILOS DE HTML
+ * 
+ * - font-size: Tamaño de fuente base (16px)
+ * - scroll-behavior: Comportamiento suave del scroll
+ */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
 }
 
+/**
+ * ESTILOS DE BODY
+ * 
+ * - font-family: Fuente del sistema (San Francisco en macOS, Arial en otros)
+ * - background: Fondo principal
+ * - color: Color de texto principal
+ * - line-height: Altura de línea para mejor legibilidad
+ * - font-smoothing: Suavizado de fuentes para mejor renderizado
+ * - overflow-x: Ocultar scroll horizontal
+ */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
   background: var(--color-bg-primary);
@@ -84,11 +221,21 @@ body {
   overflow-x: hidden;
 }
 
+/**
+ * CONTENEDOR PRINCIPAL (#app)
+ * 
+ * - min-height: Altura mínima de 100vh (toda la altura de la ventana)
+ */
 #app {
   min-height: 100vh;
 }
 
-/* Loading screen */
+/**
+ * PANTALLA DE CARGA
+ * 
+ * Se muestra mientras la aplicación se inicializa.
+ * Centra el spinner y el mensaje de carga.
+ */
 .loading-screen {
   display: flex;
   justify-content: center;
@@ -98,6 +245,16 @@ body {
   background: var(--color-bg-primary);
 }
 
+/**
+ * SPINNER DE CARGA
+ * 
+ * Spinner animado que se muestra durante la carga inicial.
+ * - width/height: Tamaño del spinner (50px)
+ * - border: Borde del spinner
+ * - border-top-color: Color de la parte superior (primario)
+ * - border-radius: Hace el spinner circular
+ * - animation: Animación de rotación continua
+ */
 .spinner-large {
   width: 50px;
   height: 50px;
@@ -107,6 +264,12 @@ body {
   animation: spin 1s linear infinite;
 }
 
+/**
+ * ANIMACIÓN: spin
+ * 
+ * Rotación continua del spinner.
+ * Rota 360 grados de forma continua.
+ */
 @keyframes spin {
   to {
     transform: rotate(360deg);
